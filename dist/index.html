@@ -607,11 +607,12 @@
       </section>
 
 
-      <!-- ============ Proposta ============ -->
+      <!-- ============ Proposta (cards com fotos) ============ -->
       <section
         id="proposta"
         class="
           py-14 lg:py-24
+          bg-areia/50
           border-t-[1.5px] border-terra
         "
       >
@@ -623,7 +624,7 @@
               tracking-tight
             "
           >
-            A proposta
+            Por que o Calibra existe
           </h2>
 
           <p
@@ -632,52 +633,100 @@
               text-lg text-terra-suave leading-relaxed
             "
           >
-            O solo ácido limita a produtividade, e a correção com calcário só funciona na dose certa. O Calibra ajuda o produtor a chegar nela.
+            Solo ácido segura a produtividade da lavoura. A correção com calcário resolve, mas só funciona na dose certa. O Calibra ajuda o produtor a chegar nela.
           </p>
 
-          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
 
-            <!-- Problema -->
-            <article class="p-5 border-[1.5px] border-terra">
-              <h3 class="text-xl font-bold font-titulo">
-                O problema
-              </h3>
-              <p class="mt-2 text-terra-suave leading-relaxed">
-                O laudo de solo traz números difíceis de interpretar, e cada talhão pede uma dose diferente de calcário. Sem a conta feita, o produtor corre o risco de aplicar a menos ou a mais.
-              </p>
-            </article>
-
-            <!-- Solução -->
-            <article class="p-5 border-[1.5px] border-terra">
-              <h3 class="text-xl font-bold font-titulo">
-                A solução
-              </h3>
-              <p class="mt-2 text-terra-suave leading-relaxed">
-                O produtor informa os dados do laudo e o Calibra calcula a dose por talhão pelo método da saturação por bases. Um engenheiro agrônomo valida o resultado.
-              </p>
-              <p class="mt-3 text-sm font-dados">
-                NC (t/ha) = (V2 − V1) × CTC ÷ PRNT
-              </p>
-            </article>
-
-            <!-- ODS 2 -->
             <article
               class="
-                p-5
+                flex flex-col
                 bg-areia
                 border-[1.5px] border-terra
+                overflow-hidden
               "
             >
-              <h3 class="text-xl font-bold font-titulo">
-                ODS 2, meta 2.4
-              </h3>
-              <p class="mt-2 text-terra-suave leading-relaxed">
-                A meta 2.4 trata de sistemas sustentáveis de produção de alimentos e de práticas agrícolas resilientes. Calcular a dose certa evita desperdício de insumo e melhora o uso do solo.
-              </p>
+              <img
+                src="./images/fotos/solo.jpg"
+                alt="Mão soltando terra sobre o campo preparado"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-5">
+                <h3 class="text-xl font-bold font-titulo">
+                  O problema
+                </h3>
+                <p class="mt-2 text-terra-suave leading-relaxed">
+                  O laudo de solo traz números difíceis de interpretar, e cada talhão pede uma dose diferente. Sem a conta certa, o produtor aplica calcário a menos (e perde produtividade) ou a mais (e desperdiça dinheiro).
+                </p>
+              </div>
+            </article>
+            <article
+              class="
+                flex flex-col
+                bg-areia
+                border-[1.5px] border-terra
+                overflow-hidden
+              "
+            >
+              <img
+                src="./images/fotos/lavoura.jpg"
+                alt="Folhas de soja saudáveis na lavoura"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-5">
+                <h3 class="text-xl font-bold font-titulo">
+                  A solução
+                </h3>
+                <p class="mt-2 text-terra-suave leading-relaxed">
+                  O produtor informa os números do laudo e o Calibra calcula a dose de cada talhão pelo método da saturação por bases. Um engenheiro agrônomo valida o resultado antes da aplicação.
+                </p>
+              </div>
+            </article>
+            <article
+              class="
+                flex flex-col
+                bg-areia
+                border-[1.5px] border-terra
+                overflow-hidden
+              "
+            >
+              <img
+                src="./images/fotos/colheita.jpg"
+                alt="Colheitadeiras trabalhando num campo de grãos"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-5">
+                <h3 class="text-xl font-bold font-titulo">
+                  ODS 2 · Fome zero
+                </h3>
+                <p class="mt-2 text-terra-suave leading-relaxed">
+                  O projeto se alinha à meta 2.4 da ONU: produção de alimentos sustentável e agricultura resiliente. Dose certa significa menos desperdício de insumo e solo mais bem aproveitado.
+                </p>
+              </div>
             </article>
 
           </div>
 
+          <!-- Botão que mostra ou esconde a conta completa (js/ver-conta.js) -->
+          <button
+            id="botao-conta"
+            type="button"
+            aria-expanded="false"
+            aria-controls="detalhe-conta"
+            class="
+              mt-10 min-h-12
+              inline-flex items-center gap-3
+              px-6 py-3 rounded-xs
+              bg-terra hover:bg-terra-media
+              text-palha font-bold
+              transition-colors
+            "
+          >
+            <img src="./images/icones/calculator-claro.svg" alt="" class="w-6 h-6" />
+            <span id="texto-botao-conta">Ver a conta completa</span>
+          </button>
+
+          <div id="detalhe-conta" class="hidden">
           <!-- Equação em destaque e exemplo prático -->
           <div class="mt-12 pt-10 border-t-[1.5px] border-terra/20">
             <h3 class="text-2xl lg:text-3xl font-bold font-titulo tracking-tight">
@@ -865,6 +914,7 @@
               </span>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
@@ -894,7 +944,7 @@
               text-lg text-terra-suave leading-relaxed
             "
           >
-            Quatro integrantes, cada um responsável por uma parte do site.
+            Quatro estudantes de Engenharia de Software da FIAP, cada um responsável por uma parte do site.
           </p>
 
           <ul
@@ -904,32 +954,116 @@
               gap-4
             "
           >
-            <li class="p-5 border-[1.5px] border-terra">
+            <li
+              class="
+                p-5
+                flex items-center gap-4
+                bg-areia
+                border-[1.5px] border-terra
+              "
+            >
+              <span
+                aria-hidden="true"
+                class="
+                  w-14 h-14 shrink-0
+                  flex items-center justify-center
+                  rounded-full
+                  bg-terracota text-palha
+                  font-titulo font-bold text-lg
+                "
+              >
+                IB
+              </span>
+              <div>
               <strong class="text-lg font-bold font-titulo">
                 Iago Bernardes Alves Leal Barbosa
               </strong>
               <p class="mt-1 text-terra-suave">Base, Fale Conosco, vídeo e entrega</p>
+              </div>
             </li>
 
-            <li class="p-5 border-[1.5px] border-terra">
+            <li
+              class="
+                p-5
+                flex items-center gap-4
+                bg-areia
+                border-[1.5px] border-terra
+              "
+            >
+              <span
+                aria-hidden="true"
+                class="
+                  w-14 h-14 shrink-0
+                  flex items-center justify-center
+                  rounded-full
+                  bg-terracota text-palha
+                  font-titulo font-bold text-lg
+                "
+              >
+                VG
+              </span>
+              <div>
               <strong class="text-lg font-bold font-titulo">
                 Vinicius de Oliveira Gonçalves
               </strong>
               <p class="mt-1 text-terra-suave">Início e Sobre</p>
+              </div>
             </li>
 
-            <li class="p-5 border-[1.5px] border-terra">
+            <li
+              class="
+                p-5
+                flex items-center gap-4
+                bg-areia
+                border-[1.5px] border-terra
+              "
+            >
+              <span
+                aria-hidden="true"
+                class="
+                  w-14 h-14 shrink-0
+                  flex items-center justify-center
+                  rounded-full
+                  bg-terracota text-palha
+                  font-titulo font-bold text-lg
+                "
+              >
+                JP
+              </span>
+              <div>
               <strong class="text-lg font-bold font-titulo">
                 João Eduardo Busar Pena
               </strong>
               <p class="mt-1 text-terra-suave">Enviar laudo</p>
+              </div>
             </li>
 
-            <li class="p-5 border-[1.5px] border-terra">
+            <li
+              class="
+                p-5
+                flex items-center gap-4
+                bg-areia
+                border-[1.5px] border-terra
+              "
+            >
+              <span
+                aria-hidden="true"
+                class="
+                  w-14 h-14 shrink-0
+                  flex items-center justify-center
+                  rounded-full
+                  bg-terracota text-palha
+                  font-titulo font-bold text-lg
+                "
+              >
+                PP
+              </span>
+              <div>
               <strong class="text-lg font-bold font-titulo">
                 Plinio Arteman Pedra
               </strong>
               <p class="mt-1 text-terra-suave">Recomendação</p>
+              </div>
             </li>
           </ul>
         </div>
@@ -961,7 +1095,7 @@
               text-lg text-terra-suave leading-relaxed
             "
           >
-            Até três minutos percorrendo as páginas do site, da Home ao Fale Conosco.
+            Em até três minutos, o grupo mostra o site funcionando: os testes do Fale Conosco e as novidades desta versão.
           </p>
 
           <div
@@ -1013,7 +1147,10 @@
           <p class="text-2xl font-extrabold font-titulo tracking-tight text-terra">
             Calibra
           </p>
-          <p class="mt-2">Protótipo acadêmico da AgroTech, Sprint 3.</p>
+          <p class="mt-2">Protótipo acadêmico da AgroTech, Sprint 4.</p>
+          <p class="mt-4 text-sm">
+            Fotos: Braden Egli, Rajesh Rajput, Meredith Petrick e James Baltz, via Unsplash. Ícones: Lucide.
+          </p>
         </div>
 
         <div>
@@ -1035,5 +1172,6 @@
 
     <script src="./js/menu.js"></script>
     <script src="./js/home.js"></script>
+    <script src="./js/ver-conta.js"></script>
   </body>
 </html>
