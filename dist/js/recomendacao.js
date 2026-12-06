@@ -27,16 +27,35 @@ function lerEndereco(busca) {
 }
 
 // Converte o texto que veio da URL em número. Aceita vírgula ou ponto.
+// Sem texto, devolve -1, que nenhum dos cinco valores pode ter: a conferência abaixo o recusa.
 function virarNumero(texto) {
   if (texto === undefined || texto === "") {
-    return NaN;
+    return -1;
   }
   return Number(texto.split(",").join("."));
 }
 
-// Escreve o número no padrão brasileiro, com vírgula no lugar do ponto.
+// Escreve o número no padrão brasileiro, com vírgula e o número certo de casas.
+// Arredonda com Math.round: 2.1666 com 2 casas vira "2,17"; 40 com 1 casa vira "40,0".
 function formatar(numero, casas) {
-  return numero.toFixed(casas).split(".").join(",");
+  const fator = Math.pow(10, casas);
+  const arredondado = Math.round(numero * fator) / fator;
+  // Juntar o número a um texto vazio o transforma em texto, para separar pela vírgula
+  const partes = (arredondado + "").split(".");
+
+  if (casas === 0) {
+    return partes[0];
+  }
+
+  let decimais = "";
+  if (partes.length > 1) {
+    decimais = partes[1];
+  }
+  while (decimais.length < casas) {
+    decimais = decimais + "0";
+  }
+
+  return partes[0] + "," + decimais;
 }
 
 // Troca o texto de um elemento, quando ele existe na página.
@@ -69,10 +88,12 @@ function mostrarLaudo(laudo) {
   const prnt = virarNumero(laudo.prnt);
   const area = virarNumero(laudo.area);
 
-  // Faltando um número, ou com PRNT zerado, a conta não fecha: fica o exemplo.
+  // Faltando um número, com texto no lugar dele ou com PRNT zerado, a conta não fecha: fica o exemplo.
+  // Texto que não é número vira "NaN", e toda comparação com ele dá falso;
+  // por isso "não é maior ou igual a zero" pega tanto o valor ausente quanto o texto inválido.
   const numeros = [v1, v2, ctc, prnt, area];
   for (let i = 0; i < numeros.length; i++) {
-    if (isNaN(numeros[i])) {
+    if (!(numeros[i] >= 0)) {
       return;
     }
   }
