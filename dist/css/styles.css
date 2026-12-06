@@ -51,6 +51,7 @@
     --color-terra-media: #45372C;
     --color-terra-suave: #5E554D;
     --color-terracota: #A9481F;
+    --color-terracota-clara: #F3DDD2;
     --color-folha: #4E7D32;
     --color-trigo: #C8962E;
     --font-texto: "Atkinson Hyperlegible Next", sans-serif;
@@ -418,6 +419,9 @@
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
   }
+  .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
+  }
   .gap-x-4 {
     column-gap: calc(var(--spacing) * 4);
   }
@@ -504,6 +508,9 @@
       border-color: color-mix(in oklab, var(--color-terra) 20%, transparent);
     }
   }
+  .border-terracota {
+    border-color: var(--color-terracota);
+  }
   .border-trigo {
     border-color: var(--color-trigo);
   }
@@ -530,6 +537,9 @@
   }
   .bg-terracota {
     background-color: var(--color-terracota);
+  }
+  .bg-terracota-clara {
+    background-color: var(--color-terracota-clara);
   }
   .bg-trigo {
     background-color: var(--color-trigo);
@@ -560,6 +570,9 @@
   }
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
   }
   .py-1 {
     padding-block: var(--spacing);
