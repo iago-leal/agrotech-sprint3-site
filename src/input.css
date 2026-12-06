@@ -11,6 +11,7 @@
   --color-terra-media: #45372C; /* faixas escuras ao passar o mouse */
   --color-terra-suave: #5E554D; /* texto secundário */
   --color-terracota: #A9481F;   /* destaque: botões, links e página atual no menu */
+  --color-terracota-clara: #F3DDD2; /* fundo do campo que chegou ao limite (Fale Conosco) */
   --color-folha: #4E7D32;       /* lavoura: confirmações e estados positivos (só texto grande, ícones e bordas) */
   --color-trigo: #C8962E;       /* avisos e selos: só como fundo, com texto em terra; nunca texto sobre fundo claro */
 

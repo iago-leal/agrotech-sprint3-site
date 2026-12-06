@@ -143,7 +143,7 @@
           </h1>
 
           <p class="mt-4 text-lg text-terra-suave leading-relaxed">
-            Tem dúvida sobre o Calibra, quer propor uma parceria ou mandar uma sugestão? Escreva para a equipe. Só o telefone é opcional.
+            Tem dúvida sobre o Calibra, quer propor uma parceria ou mandar uma sugestão? Escreva para a equipe. Todos os campos são obrigatórios.
           </p>
 
           <h2 class="mt-8 text-xl font-bold font-titulo">
@@ -179,16 +179,17 @@
               border-2 border-terra
             "
           >
-            <!-- Nome -->
-            <div>
-              <label for="nome" class="font-bold">Nome</label>
+            <!-- Nome completo -->
+            <div class="sm:col-span-2">
+              <label for="nome" class="font-bold">Nome completo</label>
               <input
                 id="nome"
                 name="nome"
                 type="text"
                 required
-                minlength="3"
                 autocomplete="name"
+                placeholder="Nome e sobrenome"
+                aria-describedby="erro-nome"
                 class="
                   mt-2 w-full
                   px-3 py-2.5
@@ -197,6 +198,18 @@
                   text-base
                 "
               />
+              <!-- Aviso de erro: o fale-conosco.js escreve o texto e o mostra -->
+              <p
+                id="erro-nome"
+                aria-live="polite"
+                class="
+                  hidden
+                  mt-2 px-3 py-2
+                  bg-palha
+                  border-2 border-terracota rounded-xs
+                  text-sm font-bold text-terracota
+                "
+              ></p>
             </div>
 
             <!-- E-mail -->
@@ -209,6 +222,7 @@
                 required
                 autocomplete="email"
                 placeholder="nome@exemplo.com"
+                aria-describedby="erro-email"
                 class="
                   mt-2 w-full
                   px-3 py-2.5
@@ -217,31 +231,17 @@
                   text-base
                 "
               />
-            </div>
-
-            <!-- Telefone -->
-            <div>
-              <label for="telefone" class="font-bold">Telefone (opcional)</label>
-              <input
-                id="telefone"
-                name="telefone"
-                type="tel"
-                pattern="\(\d{2}\) \d{4,5}-\d{4}"
-                title="Use o formato (16) 99999-9999"
-                autocomplete="tel"
-                placeholder="(16) 99999-9999"
-                aria-describedby="dica-telefone"
+              <p
+                id="erro-email"
+                aria-live="polite"
                 class="
-                  mt-2 w-full
-                  px-3 py-2.5
+                  hidden
+                  mt-2 px-3 py-2
                   bg-palha
-                  border-2 border-terra rounded-xs
-                  text-base
+                  border-2 border-terracota rounded-xs
+                  text-sm font-bold text-terracota
                 "
-              />
-              <p id="dica-telefone" class="mt-1 text-sm text-terra-suave">
-                Com DDD, no formato (16) 99999-9999.
-              </p>
+              ></p>
             </div>
 
             <!-- Assunto -->
@@ -251,6 +251,7 @@
                 id="assunto"
                 name="assunto"
                 required
+                aria-describedby="erro-assunto"
                 class="
                   mt-2 w-full
                   px-3 py-2.5
@@ -266,6 +267,17 @@
                 <option>Sugestão ou crítica</option>
                 <option>Outro assunto</option>
               </select>
+              <p
+                id="erro-assunto"
+                aria-live="polite"
+                class="
+                  hidden
+                  mt-2 px-3 py-2
+                  bg-palha
+                  border-2 border-terracota rounded-xs
+                  text-sm font-bold text-terracota
+                "
+              ></p>
             </div>
 
             <!-- Mensagem -->
@@ -276,8 +288,8 @@
                 name="mensagem"
                 rows="5"
                 required
-                minlength="10"
-                aria-describedby="dica-mensagem"
+                maxlength="500"
+                aria-describedby="contador-mensagem aviso-limite erro-mensagem"
                 class="
                   mt-2 w-full
                   px-3 py-2.5
@@ -286,13 +298,42 @@
                   text-base
                 "
               ></textarea>
-              <p id="dica-mensagem" class="mt-1 text-sm text-terra-suave">
-                Pelo menos 10 caracteres.
-              </p>
+              <!-- Contador ao vivo: o fale-conosco.js atualiza a cada letra digitada.
+                   Ao chegar a 500, o aviso ao lado aparece e a caixa fica levemente avermelhada. -->
+              <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p id="contador-mensagem" class="text-sm font-dados text-terra-suave">
+                  0/500 caracteres
+                </p>
+                <p
+                  id="aviso-limite"
+                  aria-live="polite"
+                  class="
+                    hidden
+                    px-2 py-0.5
+                    bg-palha
+                    border-2 border-terracota rounded-xs
+                    text-sm font-bold text-terracota
+                  "
+                >
+                  Máximo de 500 caracteres atingido.
+                </p>
+              </div>
+              <p
+                id="erro-mensagem"
+                aria-live="polite"
+                class="
+                  hidden
+                  mt-2 px-3 py-2
+                  bg-palha
+                  border-2 border-terracota rounded-xs
+                  text-sm font-bold text-terracota
+                "
+              ></p>
             </div>
 
             <div class="sm:col-span-2">
               <button
+                id="botao-enviar"
                 type="submit"
                 class="
                   w-full sm:w-auto min-h-12
