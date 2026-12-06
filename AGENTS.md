@@ -1,6 +1,10 @@
-# Projeto Calibra Sprint 3
+# Projeto Calibra Sprint 4
 
-Site do Calibra, projeto acadêmico da FIAP (Sprint 3), construído com HTML e Tailwind CSS.
+Site do Calibra, projeto acadêmico da FIAP, construído com HTML e Tailwind CSS. Começou na Sprint 3 e segue para a entrega da Sprint 4 (prazo: 08/12/2026, às 23h59).
+
+## Como o grupo trabalha
+
+O código fica no GitHub. Cada integrante trabalha num ramo com o próprio nome (por exemplo, `feat/sprint4-iago`) e leva as mudanças ao `main` por pull request. Ninguém envia direto para o `main`.
 
 ## Papel do agente
 
@@ -12,11 +16,11 @@ O projeto é trabalho de faculdade. Desde 07/11/2026, por causa do prazo curto d
 
 ## Restrição da entrega: só o que o curso ensinou
 
-A entrega usa apenas os recursos que os capítulos das fases 1 a 3 ensinaram, como pede o enunciado da atividade. A lista do que pode ser usado, e do que fica de fora, está em [`docs/stack.md`](docs/stack.md). Consulte-a antes de usar uma tag, classe, diretiva ou recurso de JavaScript; se o recurso não estiver lá, prefira um que esteja ou combine com o grupo. Bootstrap, por exemplo, fica de fora, porque nenhum capítulo o ensinou. As ferramentas da pasta `tmp/` não entram na entrega e não seguem essa restrição.
+A entrega usa apenas os recursos que os capítulos das fases 1 a 4 ensinaram, como pede o enunciado da atividade. A lista do que pode ser usado, e do que fica de fora, está em [`docs/stack.md`](docs/stack.md). Consulte-a antes de usar uma tag, classe, diretiva ou recurso de JavaScript; se o recurso não estiver lá, prefira um que esteja ou combine com o grupo. Bootstrap, expressão regular e o atributo `pattern`, por exemplo, ficam de fora, porque nenhum capítulo os ensinou. As ferramentas da pasta `tmp/` não entram na entrega e não seguem essa restrição.
 
 ## Escopo da atividade
 
-Os requisitos da atividade (site, pitch-vídeo e forma de entrega) estão em [`docs/atividade.md`](docs/atividade.md), cada um com um código (S1, V1, E1...) e o jeito de conferir. Antes de acrescentar uma página, seção ou funcionalidade, confira se ela cabe nesse escopo; o limite de 5 páginas, por exemplo, vale para o site inteiro. A conferência final da entrega (CAL-12) percorre essa lista item por item.
+Os requisitos da atividade (site, pitch-vídeo e forma de entrega) estão em [`docs/atividade.md`](docs/atividade.md), cada um com um código (F1, N1, U1, D1, V1, E1...) e o jeito de conferir. Antes de acrescentar uma página, seção ou funcionalidade, confira se ela cabe nesse escopo; o limite de 5 páginas, por exemplo, vale para o site inteiro. A conferência final da entrega (CAL-12) percorre essa lista item por item.
 
 ## Estrutura
 
