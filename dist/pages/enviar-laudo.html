@@ -149,6 +149,31 @@
           <p class="mt-3 text-sm font-dados">
             NC (t/ha) = (V2 − V1) × CTC ÷ PRNT
           </p>
+
+          <p class="mt-6 text-terra-suave leading-relaxed">
+            Enquanto você digita, a V% atual e a CTC ganham uma leitura de baixa, média ou alta, e a dose aparece embaixo do formulário.
+          </p>
+
+          <!-- Fontes das faixas de baixa, média e alta -->
+          <h2 class="mt-8 text-xl font-bold font-titulo">Para saber mais</h2>
+          <ul class="mt-3 space-y-3 text-terra-suave leading-relaxed">
+            <li>
+              <a
+                href="https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1153522/1/Analise-do-Solo-Unidades-e-Interpretacao.pdf"
+                target="_blank"
+                class="font-bold text-terracota underline"
+              >Análise do solo: unidades e interpretação</a>
+              (IAC, 1997): faixas da V%, as do Boletim 100.
+            </li>
+            <li>
+              <a
+                href="https://ainfo.cnptia.embrapa.br/digital/bitstream/item/27337/1/Fertilidade-de-solos-Interpretacao.pdf"
+                target="_blank"
+                class="font-bold text-terracota underline"
+              >Fertilidade de solos: interpretação</a>
+              (Embrapa): faixas da CTC, as da 5ª Aproximação de Minas Gerais (1999).
+            </li>
+          </ul>
         </div>
 
         <div class="lg:col-span-3">
@@ -230,6 +255,17 @@
               <p id="dica-v1" class="mt-1 text-sm text-terra-suave">
                 Saturação por bases que o laudo mostra.
               </p>
+              <!-- Classificação ao digitar (js/laudo-ao-vivo.js) -->
+              <p
+                id="selo-v1"
+                aria-live="polite"
+                class="
+                  hidden
+                  mt-2 px-3 py-2
+                  border-2 rounded-xs
+                  text-sm leading-snug
+                "
+              ></p>
             </div>
 
             <!-- V% desejada -->
@@ -277,6 +313,17 @@
                   text-base
                 "
               />
+              <!-- Classificação ao digitar (js/laudo-ao-vivo.js) -->
+              <p
+                id="selo-ctc"
+                aria-live="polite"
+                class="
+                  hidden
+                  mt-2 px-3 py-2
+                  border-2 rounded-xs
+                  text-sm leading-snug
+                "
+              ></p>
             </div>
 
             <!-- PRNT -->
@@ -324,6 +371,26 @@
                   text-base
                 "
               />
+            </div>
+
+            <!-- Dose calculada enquanto se digita (js/laudo-ao-vivo.js) -->
+            <div
+              id="previa-dose"
+              aria-live="polite"
+              class="
+                sm:col-span-2
+                p-4
+                bg-areia
+                border-[1.5px] border-terra
+              "
+            >
+              <p class="text-sm font-bold uppercase text-terra-suave">
+                Dose estimada
+              </p>
+              <p id="previa-valor" class="mt-1 text-terra-suave">
+                Preencha V% atual, V% desejada, CTC e PRNT para ver a dose.
+              </p>
+              <p id="previa-total" class="mt-1 text-sm font-dados"></p>
             </div>
 
             <div class="sm:col-span-2">
@@ -384,5 +451,6 @@
 
     <script src="../js/menu.js"></script>
     <script src="../js/laudo.js"></script>
+    <script src="../js/laudo-ao-vivo.js"></script>
   </body>
 </html>
